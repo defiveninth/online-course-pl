@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 150 20% 97%;
+    --foreground: 160 30% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 160 30% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 30% 8%;
+    --primary: 160 60% 36%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 150 15% 93%;
+    --secondary-foreground: 160 30% 12%;
+    --muted: 150 12% 92%;
+    --muted-foreground: 160 10% 42%;
+    --accent: 172 50% 42%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 150 15% 88%;
+    --input: 150 15% 88%;
+    --ring: 160 60% 36%;
+    --chart-1: 160 60% 36%;
+    --chart-2: 172 50% 42%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.75rem;
+    --sidebar-background: 150 20% 97%;
+    --sidebar-foreground: 160 30% 12%;
+    --sidebar-primary: 160 60% 36%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 150 15% 93%;
+    --sidebar-accent-foreground: 160 30% 12%;
+    --sidebar-border: 150 15% 88%;
+    --sidebar-ring: 160 60% 36%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    scroll-behavior: smooth;
+    transition: font-size 0.2s ease;
+  }
+}
+
+/* Accessibility: Color modes */
+html[data-color-mode="grayscale"] body {
+  filter: grayscale(100%);
+}
+html[data-color-mode="protanopia"] body {
+  filter: url('#protanopia-filter') saturate(1.2);
+}
+html[data-color-mode="deuteranopia"] body {
+  filter: url('#deuteranopia-filter') saturate(1.2);
+}
+html[data-color-mode="tritanopia"] body {
+  filter: url('#tritanopia-filter') saturate(1.2);
+}
+
+/* Accessibility: Contrast modes */
+html[data-contrast="high"] body {
+  filter: contrast(1.5);
+}
+html[data-contrast="inverted"] body {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* Combined filters */
+html[data-color-mode="grayscale"][data-contrast="high"] body {
+  filter: grayscale(100%) contrast(1.5);
+}
+html[data-color-mode="grayscale"][data-contrast="inverted"] body {
+  filter: grayscale(100%) invert(1) hue-rotate(180deg);
+}
+html[data-contrast="inverted"] img,
+html[data-contrast="inverted"] video,
+html[data-contrast="inverted"] canvas {
+  filter: invert(1) hue-rotate(180deg);
+}
